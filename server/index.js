@@ -448,6 +448,18 @@ app.get("/api/results", async (req, res) => {
   }
 });
 
+// Serve Built React Frontend (Single-Service Production Setup)
+const clientDistPath = path.join(__dirname, "../client/dist");
+if (fs.existsSync(clientDistPath)) {
+  app.use(express.static(clientDistPath));
+  app.use((req, res, next) => {
+    if (req.method === "GET" && !req.path.startsWith("/api") && !req.path.startsWith("/socket.io")) {
+      return res.sendFile(path.join(clientDistPath, "index.html"));
+    }
+    next();
+  });
+}
+
 server.listen(PORT, () => {
-  console.log(`Backend & WebRTC Signaling Server running at http://localhost:${PORT}`);
+  console.log(`Server & UI running at http://localhost:${PORT}`);
 });
