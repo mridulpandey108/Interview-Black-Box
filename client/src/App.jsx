@@ -1,8 +1,7 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 import { useState, useEffect, useRef } from "react";
 import { FaceLandmarker, FilesetResolver } from "@mediapipe/tasks-vision";
 import HumanInterviewRoom from "./HumanInterviewRoom";
-
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? window.location.origin : "http://localhost:5000");
 const DEFAULT_SUBJECTS = [
   "Data Structures & Algorithms",
   "JavaScript",
